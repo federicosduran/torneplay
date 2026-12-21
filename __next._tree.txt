@@ -1,3 +1,3 @@
 :HL["/torneplay/_next/static/chunks/17oxi_wxnobw6.css","style"]
 1:[["children",{"s":"__PAGE__","h":160}]]
-0:{"b":"0irCn8G-kVQ5PgNvErW8c","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"RqxaK9QS65qIfNgm4ECOl","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
