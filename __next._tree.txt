@@ -1,3 +1,3 @@
-:HL["/torneplay/_next/static/chunks/19mkd7h5fuzuk.css","style"]
+:HL["/torneplay/_next/static/chunks/17g_dv2fwfhod.css","style"]
 1:[["children",{"s":"__PAGE__","h":160}]]
-0:{"b":"Y1jrMHIkhwzA6QgMQgp5K","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"lLt4ie47x3qdVznHp8fwU","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
