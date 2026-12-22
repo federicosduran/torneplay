@@ -1,4 +1,4 @@
 :HL["/torneplay/_next/static/chunks/0uzjig0m_2az4.css","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"/_not-found","h":96,"c":"$Q2"}]]
-0:{"b":"YQZawJCSX2kslWnN4Sgn7","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"_0PtJho1a-5ipysISHKvM","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
