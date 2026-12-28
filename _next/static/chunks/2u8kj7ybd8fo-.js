@@ -1,0 +1,98 @@
+(globalThis.TURBOPACK||(globalThis.TURBOPACK=[])).push(["object"==typeof document?document.currentScript:void 0,24771,a=>{"use strict";!function(a){let b=a=>String(a??"").replace(/[&<>"']/g,a=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[a]);function c(a){return()=>(a=1664525*a+0x3c6ef35f>>>0)/0x100000000}function d(a){if(null==a.golesLocal||null==a.golesVisitante)return null;let b=a.golesLocal-a.golesVisitante;return 0===b&&a.penaltis&&(b=a.penaltis.local-a.penaltis.visitante),b>0?"local":b<0?"visitante":null}let e='<svg class="cq-gana" viewBox="0 0 10 14" role="img" aria-label="Ganador"><path d="M9 1V13L1 7Z"/></svg>',f=(a,c="")=>a.escudo?`<span class="cq-escudo ${a.placa?"con-placa":""} ${c}"><img src="${b(a.escudo)}" alt=""></span>`:`<span class="cq-escudo vacio ${c}"></span>`,g=a=>b(a).replace(/\S+-\S+/g,'<span class="cq-junto">$&</span>').replace(/(\S+ (?:“[^”]*”|&quot;.{1,3}&quot;))$/,'<span class="cq-junto">$1</span>'),h=a=>null==a?"–":b(a);function i(a,c){let i=d(a),j=(d,j)=>{let k=c(a[d]),l=i===d,m=a.penaltis?`<small title="Penaltis">(${b(a.penaltis[d])})</small>`:"";return`<div class="cq-fila ${l?"gana":i?"pierde":""} ${a[d+"Provisional"]?"provisional":""}" data-equipo="${b(k.id)}">
+        ${f(k)}<span class="cq-nombre" data-ajustar>${g(k.nombre)}</span>${m}${l?e:""}<b class="cq-gol">${h(j)}</b></div>`};return`<div class="cq-tarjeta">${j("local",a.golesLocal)}${j("visitante",a.golesVisitante)}</div>`}function j(a){let b=a=>{let b=Math.PI*(.7+.74*a);return[58+48*Math.cos(b),58-58*Math.sin(b),180-180*b/Math.PI]},c=([a,b,c],d,e)=>`<g transform="translate(${a.toFixed(1)} ${b.toFixed(1)}) rotate(${(c+d).toFixed(0)}) scale(${e.toFixed(2)})"><path class="luz" d="M0 0C-8 -6 -7 -17 0 -26Z"/><path class="sombra" d="M0 0C8 -6 7 -17 0 -26Z"/></g>`,d=c(b(0),4,.85);for(let a=0;a<7;a++){let e=b(.08+.145*a),f=.84+.04*a;d+=c(e,-38,f)+c(e,36,.9*f)}let e=Array.from({length:15},(a,c)=>b(c/14).slice(0,2).map(a=>a.toFixed(1)).join(" ")).join("L");return`<svg class="cq-laurel ${a}" viewBox="-8 -8 62 136" aria-hidden="true"><path class="tallo" d="M${e}"/>${d}</svg>`}let k=[["PJ","pj"],["G","g"],["E","e"],["P","p"],["GF","gf"],["GC","gc"],["PTS","pts"]];function l(a){let l,m,n=new Map(a.equipos.map(a=>[a.id,a])),o=a=>{let b=n.get(a);if(!b)throw Error(`El equipo "${a}" no est\xe1 en la lista de equipos`);return b},p=b=>a.copas.find(a=>(a.semifinales.length?a.semifinales:[a.final]).some(a=>a.local===b||a.visitante===b)),q=a.copas.map(a=>`<li data-tipo="${b(a.tipo)}"><i></i>Pasa a ${b(a.nombre)}</li>`).join("");return`<article class="cq" lang="es">
+      ${l=c(7),m=(a,b,c,d)=>{let e="";for(let a=0;a<15;a++){let b=c+(d-c)*(a+.7*l())/15,f=1.2+4*l(),g=380+420*l(),h=a=>`${(Math.cos(a*Math.PI/180)*g).toFixed(0)} ${(Math.sin(a*Math.PI/180)*g).toFixed(0)}`;e+=`<path opacity="${(.25+.6*l()).toFixed(2)}" d="M0 0L${h(b-f)}L${h(b+f)}Z"/>`}return`<g transform="translate(${a} ${b})" fill="url(#cq-haz)" filter="url(#cq-difuso)">${e}</g>`},`<svg class="cq-focos" viewBox="0 0 1920 1080" aria-hidden="true"><defs>
+        <radialGradient id="cq-halo"><stop offset="0" stop-color="#e9f7ff"/><stop offset=".12" stop-color="#7fcaff" stop-opacity=".75"/><stop offset=".36" stop-color="#127be0" stop-opacity=".24"/><stop offset="1" stop-color="#065aa8" stop-opacity="0"/></radialGradient>
+        <radialGradient id="cq-haz" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="720"><stop offset="0" stop-color="#8fd2ff" stop-opacity=".6"/><stop offset=".3" stop-color="#1a78cc" stop-opacity=".24"/><stop offset=".8" stop-color="#0a4c8c" stop-opacity="0"/></radialGradient>
+        <radialGradient id="cq-resplandor"><stop offset="0" stop-color="#0f6cc0" stop-opacity=".55"/><stop offset=".5" stop-color="#08467f" stop-opacity=".2"/><stop offset="1" stop-color="#06305c" stop-opacity="0"/></radialGradient>
+        <filter id="cq-suave" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="2.2"/></filter>
+        <filter id="cq-rayos" x="-.1" y="-.1" width="1.2" height="1.2"><feGaussianBlur stdDeviation="1.6"/></filter>
+        <filter id="cq-difuso" x="-.2" y="-.2" width="1.4" height="1.4"><feGaussianBlur stdDeviation="5"/></filter>
+      </defs>
+      <ellipse cx="0" cy="60" rx="430" ry="290" fill="url(#cq-resplandor)"/><ellipse cx="1920" cy="80" rx="480" ry="400" fill="url(#cq-resplandor)"/>
+      <g fill="none" stroke="#020816" stroke-width="16" opacity=".55"><path d="M0 150L230 232"/><path d="M1920 130L1690 196"/></g>
+      ${m(16,20,12,88)}${m(90,168,20,120)}${m(1905,60,92,168)}${m(1810,138,60,165)}
+      ${[[16,14,1.9],[28,140,1],[70,160,.75],[107,178,.9],[136,189,.75],[1908,40,1.7],[1893,82,1.2],[1851,123,1],[1808,139,.8],[1768,154,.75],[1744,160,.6]].map(([a,b,c])=>`<g transform="translate(${a} ${b}) scale(${c})"><circle r="88" fill="url(#cq-halo)"/>
+      <path fill="#dff2ff" opacity=".7" d="M-34 -5L0 -9L30 -14L9 0L22 24L0 9L-26 18L-9 0Z" filter="url(#cq-suave)"/><circle r="12" fill="#fff" filter="url(#cq-suave)"/><circle r="8" fill="#fff"/></g>`).join("")}</svg>`}${function(){let a=c(2015),b=["#06200f","#153f20","#346237","#86ab73"],d=b.map(()=>"");for(let b=0;b<7200;b++){let b=a(),c=b<.3?0:b<.65?1:b<.9?2:3,e=a(),f=(a()-.5)*(3+7*e),g=(2+3*a())*(.6+1.2*e);d[c]+=`M${(1920*a()).toFixed(0)} ${(246+58*e).toFixed(0)}q${(.2*f).toFixed(1)} ${(-(.6*g)).toFixed(1)} ${f.toFixed(1)} ${(-g).toFixed(1)}`}let e=(a,b,c,d)=>`<filter id="${a}" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="${b}" numOctaves="4" seed="${c}"/><feColorMatrix values="${d}"/></filter>`;return`<svg class="cq-cesped" viewBox="0 0 1920 300" aria-hidden="true"><defs>
+        ${e("cq-hierba",".42 .24",5,"0 1.05 0 0 -.36  0 1.45 0 0 -.42  0 .85 0 0 -.3  0 0 0 0 1")}
+        ${e("cq-grada",".09 .13",9,"0 0 0 0 .06  0 0 0 0 .36  0 0 0 0 .42  0 2.6 0 0 -1.3")}
+        <linearGradient id="cq-mb" x1="0" x2="0" y1="0" y2="1"><stop offset=".58" stop-color="#000"/><stop offset=".78" stop-color="#4a4a4a"/><stop offset=".88" stop-color="#fff"/></linearGradient>
+        <linearGradient id="cq-mg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#000"/><stop offset=".4" stop-color="#777"/><stop offset=".7" stop-color="#000"/></linearGradient>
+        <mask id="cq-mascara"><rect width="1920" height="300" fill="url(#cq-mb)"/></mask><mask id="cq-mascara2"><rect width="1920" height="300" fill="url(#cq-mg)"/></mask>
+        <linearGradient id="cq-sg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#03150c" stop-opacity="0"/><stop offset=".5" stop-color="#03150c" stop-opacity="0"/><stop offset="1" stop-color="#020b06" stop-opacity=".7"/></linearGradient>
+        <radialGradient id="cq-luz" cx=".58" cy=".5" r=".5"><stop offset="0" stop-color="#b6dd9a" stop-opacity=".3"/><stop offset="1" stop-color="#5fae52" stop-opacity="0"/></radialGradient>
+        <linearGradient id="cq-e1" x1="0" x2="1"><stop offset="0" stop-color="#0a3f9c" stop-opacity=".55"/><stop offset=".3" stop-color="#0f6fe6"/><stop offset=".45" stop-color="#1fc4ff"/><stop offset=".62" stop-color="#1273e6"/><stop offset="1" stop-color="#0d4fb8" stop-opacity="0"/></linearGradient>
+        <linearGradient id="cq-e2" x1="0" x2="1"><stop offset="0" stop-color="#9db8dc" stop-opacity="0"/><stop offset=".5" stop-color="#dbe9fb" stop-opacity=".85"/><stop offset="1" stop-color="#9db8dc" stop-opacity="0"/></linearGradient>
+        <linearGradient id="cq-e3" x1="1" x2="0"><stop offset="0" stop-color="#1468dc"/><stop offset=".5" stop-color="#3f9df5" stop-opacity=".8"/><stop offset="1" stop-color="#d8ebff" stop-opacity=".1"/></linearGradient>
+      </defs>
+      <g mask="url(#cq-mascara2)"><rect width="1920" height="230" filter="url(#cq-grada)" opacity=".5"/></g>
+      <g mask="url(#cq-mascara)"><rect width="1920" height="300" filter="url(#cq-hierba)"/></g>
+      <rect y="225" width="1920" height="75" fill="url(#cq-sg)"/><ellipse cx="1110" cy="272" rx="820" ry="24" fill="url(#cq-luz)"/>
+      ${d.map((a,c)=>`<path d="${a}" stroke="${b[c]}" stroke-width="1.3" fill="none" opacity="${[.9,.8,.6,.42][c]}"/>`).join("")}
+      <path fill="url(#cq-e1)" d="M0 128C130 186 280 236 455 260C300 262 120 232 0 176Z"/><path fill="#7fdcff" opacity=".7" d="M0 127C130 185 280 235 455 260C290 238 130 190 0 130Z"/>
+      <path fill="url(#cq-e1)" opacity=".75" d="M150 152C230 186 300 212 384 226C300 224 220 196 150 152Z"/>
+      <path fill="url(#cq-e2)" d="M305 180C400 214 500 244 625 258C500 256 390 230 305 180Z"/>
+      <path fill="url(#cq-e3)" d="M1920 150C1760 200 1600 244 1420 262C1600 262 1780 232 1920 186Z"/><path fill="url(#cq-e3)" opacity=".7" d="M1920 205C1800 240 1700 256 1585 260C1720 266 1840 250 1920 232Z"/></svg>`}()}
+      <header class="cq-cabecera">
+        ${a.logo?`<div class="cq-logo"><img src="${b(a.logo)}" alt="${b(a.torneo)}"></div>`:""}
+        <div class="cq-titulo">${j("izq")}<div><h1>${b(a.torneo)} <em>${b(a.edicion)}</em></h1><p>${b(a.categoria)}</p></div>${j("der")}</div>
+        ${a.estado?`<div class="cq-estado"><div>${/finaliz/i.test(a.estado)?'<svg class="cq-check" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path d="M6.6 12.6l3.7 3.7 7.2-8"/></svg>':""}<span>${b(a.estado)}</span></div></div>`:""}
+      </header>
+      <div class="cq-cuerpo">
+        <div class="cq-grupos">${a.grupos.map(a=>{let c;return c=a.tabla.map(a=>{let c=o(a.equipo),d=p(a.equipo);return`<tr data-equipo="${b(c.id)}" ${d?`data-tipo="${b(d.tipo)}" title="Pasa a ${b(d.nombre)}"`:""}>
+          <td class="puesto">${b(a.puesto)}</td>
+          <th scope="row"><div>${f(c)}<span class="cq-nombre" data-ajustar>${g(c.nombre)}</span></div></th>
+          ${k.map(([,c])=>`<td class="${c}">${b(a[c])}</td>`).join("")}</tr>`}).join(""),`<section class="cq-grupo"><h2 class="cq-cinta">Grupo ${b(a.nombre)}</h2>
+      <table><thead><tr><th class="puesto">#</th><th class="equipo">Equipo</th>${k.map(([a,b])=>`<th class="${b}">${a}</th>`).join("")}</tr></thead>
+      <tbody>${c}</tbody></table></section>`}).join("")}
+          <ul class="cq-leyenda">${q}</ul></div>
+        <div class="cq-copas">${a.copas.map((a,c)=>{var k;let l,m,n,p,q,r,s,t,u,v,w,x,y,z;return n=220-(m=Math.max(0,103*(l=a.semifinales.length)+(l-1)*22))/2,p=a.campeon?o(a.campeon):null,q=d(a.final),p&&q&&a.final[q]!==a.campeon&&console.warn(`${a.nombre}: el campe\xf3n (${a.campeon}) no es quien gana la final (${a.final[q]}).`),r=m/2,s=a.semifinales.map((a,b)=>{let c=125*b+51.5,d=Math.sign(r-c)*Math.min(6,Math.abs(r-c));return`<path d="M6 ${c}H30Q36 ${c} 36 ${c+d}V${r}H66"/><circle cx="6" cy="${c}" r="5"/>`}).join(""),t=l?`<div class="cq-semis" style="top:${n}px">
+        <h3>${1===l?"Semifinal":"Semifinales"}</h3>
+        ${a.semifinales.map(a=>i(a,o)).join("")}
+      </div>
+      <svg class="cq-llave" style="top:${n}px" width="77" height="${m}" viewBox="0 0 77 ${m}" aria-hidden="true">${s}<path class="punta" d="M62 ${r-7}L76 ${r}L62 ${r+7}Z"/></svg>`:"",`<section class="cq-copa ${l?"":"solo-final"}" data-tipo="${b(a.tipo)}"><span class="cq-filo"></span>
+      <h2 class="cq-cinta">${b(a.nombre)}</h2>
+      ${t}
+      <div class="cq-centro">
+        <div class="cq-podio">${j("izq")}${function(a){let b,c="M41 24L24 20Q11 18 12 32C14 52 26 66 46 76",d="M34 8C35 52 44 84 70 97V110H90V97C116 84 125 52 126 8Z",e="";for(let a=0;a<18;a++)e+=`<path d="M0 -1.5L${120+47*a%60} 0L0 1.5Z" transform="rotate(${10*a-175})"/>`;return`<svg class="cq-trofeo" viewBox="0 0 160 152" aria-hidden="true">
+      <defs>
+        <linearGradient id="${a}-m" x1="0" x2="1">
+          <stop offset="0" stop-color="var(--m4)"/><stop offset=".09" stop-color="var(--m2)"/><stop offset=".17" stop-color="var(--m3)"/><stop offset=".3" stop-color="var(--m1)"/><stop offset=".46" stop-color="var(--m2)"/>
+          <stop offset=".7" stop-color="var(--m3)"/><stop offset=".86" stop-color="var(--m4)"/><stop offset=".94" stop-color="var(--m2)"/><stop offset="1" stop-color="var(--m4)"/>
+        </linearGradient>
+        <linearGradient id="${a}-v" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="var(--m1)"/><stop offset=".45" stop-color="var(--m3)"/><stop offset="1" stop-color="var(--m4)"/></linearGradient>
+        <linearGradient id="${a}-s" x1="0" x2="0" y1="0" y2="1"><stop offset=".5" stop-color="var(--m4)" stop-opacity="0"/><stop offset="1" stop-color="var(--m4)" stop-opacity=".8"/></linearGradient>
+        <radialGradient id="${a}-r" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="170"><stop offset="0" stop-color="var(--m1)" stop-opacity=".75"/><stop offset="1" stop-color="var(--m2)" stop-opacity="0"/></radialGradient>
+        <radialGradient id="${a}-h"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".16" stop-color="var(--m1)" stop-opacity=".85"/><stop offset=".4" stop-color="rgb(var(--brillo))" stop-opacity=".5"/><stop offset="1" stop-color="rgb(var(--brillo))" stop-opacity="0"/></radialGradient>
+      </defs>
+      <g transform="translate(80 148)" fill="url(#${a}-r)" filter="url(#cq-rayos)" opacity=".7">${e}</g>
+      <ellipse cx="80" cy="150" rx="150" ry="42" fill="url(#${a}-h)"/>
+      <g fill="none" stroke-linejoin="round">${b=`<path stroke="var(--m5)" stroke-width="12" d="${c}"/><path stroke="url(#${a}-v)" stroke-width="9" d="${c}"/><path stroke="var(--m1)" stroke-width="2" opacity=".9" d="M39 21L24 17.5Q8.5 15 9.5 32C10.5 42 14 51 19 57"/>`,`<g>${b}</g><g transform="matrix(-1 0 0 1 160 0)">${b}</g>`}</g>
+      <path fill="url(#${a}-m)" d="${d}"/><path fill="url(#${a}-s)" d="${d}"/>
+      <path fill="#fff" opacity=".5" d="M44 18C44 48 50 70 64 84C56 66 53 44 53.5 18Z"/>
+      <path fill="#fff" opacity=".28" d="M120 18C119 46 113 66 101 79C109 62 113 44 113.5 18Z"/>
+      <path fill="var(--m3)" fill-opacity=".55" stroke="var(--m1)" stroke-width="1.5" stroke-linejoin="round" d="M80 29l6.5 14 15.3 1.8-11.3 10.5 3 15.1L80 63l-13.5 7.4 3-15.1-11.3-10.5 15.3-1.8Z"/>
+      <path fill="url(#${a}-v)" d="M31 5Q31 1.5 35 1.500H125Q129 1.5 129 5V7.500Q129 11 125 11H35Q31 11 31 7.500Z"/><path fill="#fff" opacity=".75" d="M36 3H112V5H36Z"/>
+      <path fill="url(#${a}-m)" d="M66 108H94V113H66ZM71 113H89C89 124 96 130 106 134H54C64 130 71 124 71 113Z"/>
+      <path fill="url(#${a}-m)" d="M50 134H110L114 152H46Z"/><path fill="url(#${a}-s)" d="M50 134H110L114 152H46Z"/><path fill="#fff" opacity=".6" d="M51 134H109V136H51Z"/>
+    </svg>`}(`cq${c}`)}${j("der")}</div>
+        <div class="cq-rotulo"><svg viewBox="0 0 368 44" aria-hidden="true"><path d="M1 44C18 40 22 27 33 11Q39 2 52 2H316Q329 2 335 11C346 27 350 40 367 44"/></svg><h3>Final – ${b(a.nombre)}</h3></div>
+        ${k=a.final,u=d(k),v=a=>u===a?"gana":u?"pierde":"",w=a=>{let c=o(k[a]);return`<div class="cq-finalista ${v(a)} ${k[a+"Provisional"]?"provisional":""}" data-equipo="${b(c.id)}">
+        ${f(c,"grande")}<span class="cq-nombre">${g(c.nombre)}</span></div>`},x=(a,b)=>`<b class="cq-gol ${v(a)}">${h(b)}</b>`,y=a=>`<span class="cq-marca ${a}">${u===a?e:""}</span>`,z=k.penaltis?`<small>Penaltis ${b(k.penaltis.local)}-${b(k.penaltis.visitante)}</small>`:"",`<div class="cq-final">${w("local")}
+      <div class="cq-marcador"><div>${y("local")}${x("local",k.golesLocal)}<i>-</i>${x("visitante",k.golesVisitante)}${y("visitante")}</div>${z}</div>
+      ${w("visitante")}</div>`}
+        ${p?`<div class="cq-campeon" data-equipo="${b(p.id)}">${j("izq")}
+          <div class="cq-campeon-caja"><h3>Campe\xf3n - ${b(a.nombre)}</h3>${f(p,"medio")}<strong data-ajustar>${g(p.nombre)}</strong></div>${j("der")}</div>`:""}
+      </div>
+      ${a.tercerPuesto?`<div class="cq-tercero" style="top:168.5px"><h3>3.<sup>er</sup> y 4.\xba PUESTO</h3>${i(a.tercerPuesto,o)}</div>`:""}
+    </section>`}).join("")}</div>
+      </div>${function(){let a=(1+Math.sqrt(5))/2,b=[];for(let c of[-1,1])for(let d of[-a,a])b.push([0,c,d],[c,d,0],[d,0,c]);let d=b.map(([a,b,c])=>([a,c]=[.8775825618903728*a+.479425538604203*c,-(.479425538604203*a)+.8775825618903728*c],[b,c]=[.9130889403123083*b-.40776045305957015*c,.40776045305957015*b+.9130889403123083*c],[a,b,c])),e=d.map((a,b)=>d.map((a,b)=>b).filter(c=>{let e;return c!==b&&2.1>(e=d[c],Math.hypot(a[0]-e[0],a[1]-e[1],a[2]-e[2]))})),f=(a,b)=>d[a].map((a,c)=>a+(d[b][c]-a)/3),g=(a,b)=>Array.from({length:7},(c,d)=>{var e;let f;return f=Math.hypot(...e=a.map((a,c)=>a+(b[c]-a)*d/6)),e.map(a=>a/f)}),h=([a,b])=>`${(100*a).toFixed(1)} ${(100*b).toFixed(1)}`,i="",j="";d.forEach((a,b)=>{for(let a of e[b]){if(a<b)continue;let c=g(f(b,a),f(a,b)).filter(a=>a[2]>0);c.length>1&&(i+=`M${c.map(h).join("L")}`)}let c=[e[b][0]];for(;c.length<5;)c.push(e[b].find(a=>!c.includes(a)&&e[c.at(-1)].includes(a)));let d=c.flatMap((a,d)=>g(f(b,a),f(b,c[(d+1)%5])));if(d.every(a=>a[2]<0))return;let k=d.map(a=>{if(a[2]>=0)return a;let b=Math.hypot(a[0],a[1]);return[a[0]/b,a[1]/b,0]});j+=`M${k.map(h).join("L")}Z`});let k=c(3),l="";for(let a=0;a<170;a++)l+=`M${((k()+k()+k()-1.5)*84).toFixed(0)} 106q${(3*k()-1.5).toFixed(1)} -8 ${(9*k()-4.5).toFixed(1)} ${(-9-13*k()).toFixed(1)}`;return`<svg class="cq-balon" viewBox="-102 -102 204 204" aria-hidden="true"><defs>
+        <radialGradient id="cq-cuero" cx=".42" cy=".3" r=".75"><stop offset="0" stop-color="#dfe9f5"/><stop offset=".45" stop-color="#93a5bd"/><stop offset="1" stop-color="#33445e"/></radialGradient>
+        <radialGradient id="cq-sombra" cx=".42" cy=".28" r=".8"><stop offset=".2" stop-color="#061228" stop-opacity="0"/><stop offset=".65" stop-color="#040d1c" stop-opacity=".55"/><stop offset="1" stop-color="#020712" stop-opacity=".92"/></radialGradient>
+        <linearGradient id="cq-borde" x1="0" x2=".7" y1="0" y2="1"><stop offset="0" stop-color="#8fd0ff"/><stop offset=".5" stop-color="#3a8dff" stop-opacity=".35"/><stop offset=".75" stop-color="#3a8dff" stop-opacity="0"/></linearGradient>
+        <filter id="cq-grano" x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency=".5" numOctaves="3" seed="4"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 .05  0 0 0 1.4 -.55"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+      </defs>
+      <ellipse cx="-6" cy="92" rx="112" ry="16" fill="#000" opacity=".65"/>
+      <circle r="100" fill="url(#cq-cuero)"/><path d="${i}" fill="none" stroke="#e8f0ff" stroke-width="4" opacity=".2"/><path d="${i}" fill="none" stroke="#27334c" stroke-width="2"/>
+      <path d="${j}" fill="#071325" stroke="#030914" stroke-width="2.5" stroke-linejoin="round"/>
+      <circle r="100" filter="url(#cq-grano)" opacity=".13"/><circle r="100" fill="url(#cq-sombra)"/><circle r="99" fill="none" stroke="url(#cq-borde)" stroke-width="2.5"/>
+      <path d="${l}" fill="none" stroke="#12351a" stroke-width="2"/><path d="${l}" fill="none" stroke="#2c5a2c" stroke-width="1.2" transform="translate(3 2)"/></svg>`}()}</article>`}a.cuadroHTML=l,a.pintarCuadro=async function(a,b){for(let c of(a.innerHTML=l(b),await Promise.all(["600","700","italic 700","italic 900"].map(a=>document.fonts.load(`${a} 20px "Cuadro"`))),a.querySelectorAll("[data-ajustar]"))){let a=parseFloat(getComputedStyle(c).fontSize),b=.8*a;for(;c.scrollWidth>c.clientWidth&&a>b;)c.style.fontSize=`${a-=.5}px`;if(!(c.scrollWidth<=c.clientWidth))for(c.classList.add("cq-doble");(c.scrollWidth>c.clientWidth||c.offsetHeight>2.3*a||c.offsetHeight>62)&&a>10;)c.style.fontSize=`${a-=.5}px`}for(let b of a.querySelectorAll(".cq-finalista .cq-nombre")){let a=parseFloat(getComputedStyle(b).fontSize);for(;(b.offsetHeight>2.5*a||b.scrollWidth>b.parentElement.clientWidth)&&a>10;)b.style.fontSize=`${a-=.5}px`}}}(globalThis);let b=globalThis.pintarCuadro;a.s(["pintarCuadro",0,b])}]);

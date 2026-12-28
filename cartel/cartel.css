@@ -1,0 +1,169 @@
+@font-face{font-family:'Cuadro';font-weight:600;font-style:normal;font-display:swap;src:url(fuentes/cuadro-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Cuadro';font-weight:700;font-style:normal;font-display:swap;src:url(fuentes/cuadro-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Cuadro';font-weight:700;font-style:italic;font-display:swap;src:url(fuentes/cuadro-700-italic.woff2) format('woff2')}
+@font-face{font-family:'Cuadro';font-weight:900;font-style:italic;font-display:swap;src:url(fuentes/cuadro-900-italic.woff2) format('woff2')}
+
+/* Cuadro de eliminatorias: lienzo de 1920 de ancho. Todo cuelga de .cq para no afectar al resto de la app. */
+.cq, .cq * { box-sizing: border-box; margin: 0; padding: 0; }
+.cq {
+  position: relative; width: 1920px; min-height: 1080px; padding: 155px 32px 49px 31px; overflow: hidden;
+  font: 600 23px/1.1 "Cuadro", "Segoe UI", sans-serif; color: #fff;
+  background:
+    radial-gradient(620px 360px at 88% 60%, #05305f80, transparent),
+    radial-gradient(800px 360px at 16% 88%, #06366b80, transparent),
+    linear-gradient(#010d20, #000814 40%, #011024 78%, #031c2b);
+}
+.cq img { display: block; }
+.cq-junto { white-space: nowrap; }
+.cq-focos, .cq-cesped { position: absolute; left: 0; width: 1920px; }
+.cq-focos { top: 0; height: 1080px; }
+.cq-cesped { bottom: 0; height: 300px; }
+.cq-balon { position: absolute; right: -14px; bottom: -14px; width: 214px; height: 214px; overflow: visible; }
+
+/* Metales de cada copa. Un tipo sin tema propio sale en azul. */
+.cq [data-tipo] { --m1: #e2f3ff; --m2: #8ccaff; --m3: #4a9be8; --m4: #1b5a9e; --m5: #0c2f5a; --brillo: 74 155 232; --marco: #bfe0ff; --neon: #7cc4ff; }
+.cq [data-tipo="oro"] { --m1: #fff3a0; --m2: #ffcb1f; --m3: #ee9a00; --m4: #9a5200; --m5: #4d2400; --brillo: 255 178 20; --marco: #e6d6a4; --neon: #ffcf33; }
+.cq [data-tipo="plata"] { --m1: #fff; --m2: #dde6f5; --m3: #9cabc6; --m4: #4e5e7e; --m5: #1d2842; --brillo: 70 140 255; --marco: #d5dfef; --neon: #e6f0ff; }
+.cq [data-tipo="bronce"] { --m1: #ffe3cd; --m2: #eba577; --m3: #c9763f; --m4: #7d3f1a; --m5: #3d1d0b; --brillo: 225 120 60; --marco: #ecc9ae; --neon: #f5a871; }
+
+/* Títulos: caja alta, gruesos y en cursiva. */
+.cq :is(h1, h2, h3), .cq-titulo p, .cq-estado span, .cq-campeon strong { font-weight: 900; font-style: italic; text-transform: uppercase; white-space: nowrap; }
+
+/* Piezas comunes */
+.cq-escudo { position: relative; flex: none; display: block; width: 42px; height: 46px; }
+.cq-escudo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 0 1px #dbe9ffb0) drop-shadow(0 2px 3px #000a); }
+.cq-escudo.con-placa img { left: 50%; right: auto; width: auto; transform: translateX(-50%); border-radius: 4px; }
+.cq-escudo.grande { width: 72px; height: 70px; }
+.cq-escudo.medio { width: 62px; height: 70px; }
+.cq-laurel { display: block; overflow: visible; }
+.cq-laurel .luz { fill: var(--m1, #ffe88a); }
+.cq-laurel .sombra { fill: var(--m3, #d9930f); }
+.cq-laurel .tallo { fill: none; stroke: var(--m3, #b97a10); stroke-width: 2; }
+.cq-laurel.der { transform: scaleX(-1); }
+.cq-cinta { position: absolute; left: -1px; top: -2px; height: 48px; padding: 0 50px 0 31px; font-size: 30px; line-height: 47px; filter: drop-shadow(0 3px 5px #0009); isolation: isolate; }
+.cq-cinta::before { content: ""; position: absolute; inset: 0; z-index: -1; border-top-left-radius: 14px; background: var(--cinta); clip-path: polygon(0 0, calc(100% - 17px) 0, 100% 50%, calc(100% - 11px) 100%, 0 100%); }
+.cq-cinta::after { content: ""; position: absolute; left: 0; top: 100%; width: 11px; height: 8px; background: var(--pliegue); clip-path: polygon(0 0, 100% 0, 0 100%); }
+
+/* Cabecera */
+.cq-cabecera { position: absolute; inset: 0 0 auto; height: 150px; }
+.cq-logo { position: absolute; left: 128px; top: 12px; }
+.cq-logo::before { content: ""; position: absolute; inset: -34px -60px; background: radial-gradient(closest-side, #bfe0ff66, #2f86e62e 55%, transparent); }
+.cq-logo img { position: relative; width: 198px; height: auto; filter: drop-shadow(1.5px 0 #fff) drop-shadow(-1.5px 0 #fff) drop-shadow(0 1.5px #fff) drop-shadow(0 -1.5px #fff) drop-shadow(0 4px 8px #000a); }
+.cq-titulo { position: absolute; left: 50%; top: 15px; transform: translateX(-50%); display: flex; align-items: flex-start; gap: 16px; text-align: center; white-space: nowrap; }
+.cq-titulo .cq-laurel { height: 106px; margin-top: 3px; filter: drop-shadow(0 0 6px #ffb42a50); }
+.cq-titulo h1 { font-size: 59px; line-height: 56px; letter-spacing: .012em; text-shadow: 0 3px 6px #000c; }
+.cq-titulo em { font-style: inherit; color: #14c6ff; }
+.cq-titulo p { display: inline-block; height: 43px; margin-top: 3px; padding: 0 64px; border: 2px solid #b9d3f2; border-radius: 24px; background: linear-gradient(#0b2450, #051331); box-shadow: 0 0 10px #2f7be066, inset 0 0 12px #2f7be04d; font-size: 30px; line-height: 38px; letter-spacing: .035em; color: #d3e2f7; font-weight: 700; }
+.cq-estado { position: absolute; left: 1583px; top: 32px; width: 276px; height: 72px; transform: skewX(-20deg); border-radius: 5px; background: linear-gradient(100deg, #06256a, #0d4fb4 60%, #0a3480); box-shadow: 0 6px 16px #000a, inset 0 1.5px #4ea6ff, inset 0 -2px #1c86f5; }
+.cq-estado div { transform: skewX(20deg); height: 100%; display: flex; align-items: center; justify-content: center; gap: 11px; }
+.cq-estado span { width: 154px; font-size: 27px; line-height: 27px; white-space: normal; }
+.cq-check { flex: none; width: 48px; height: 48px; }
+.cq-check circle { fill: #1aa5f2; }
+.cq-check path { fill: none; stroke: #fff; stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; }
+
+.cq-cuerpo { position: relative; display: grid; grid-template-columns: 493px 1333px; justify-content: space-between; }
+
+/* Grupos */
+.cq-grupos { display: flex; flex-direction: column; gap: 39px; padding-top: 67px; }
+.cq-grupo { --cinta: linear-gradient(#35b3fb, #1180de 45%, #0a5fc0); --pliegue: #063a7c; position: relative; padding: 48px 0 8px; border-radius: 18px; background: linear-gradient(#010d1fe6, #04182ee6); box-shadow: 0 10px 24px #0006; }
+.cq-grupo::before { content: ""; position: absolute; inset: 0; border: 1.5px solid #52789f; border-left-color: #1f86d8; border-bottom-color: #58a5dc; border-radius: 18px; pointer-events: none; }
+.cq-grupo table { width: 100%; border-collapse: collapse; table-layout: fixed; text-align: center; }
+.cq-grupo thead th { height: 46px; font-size: 18px; font-weight: 600; color: #dfe9f8; width: 30px; }
+.cq-grupo thead .puesto { width: 50px; }
+.cq-grupo thead .equipo { width: auto; text-align: left; padding-left: 18px; text-transform: uppercase; }
+.cq-grupo thead .gf { width: 34px; }
+.cq-grupo thead .gc { width: 36px; }
+.cq-grupo thead .pts { width: 50px; }
+.cq-grupo tbody tr { height: 51px; background: linear-gradient(90deg, #7fb0ea4d, #7fb0ea10 60%, #7fb0ea4d) bottom / 100% 1px no-repeat; }
+.cq-grupo tbody tr:last-child { background: none; }
+.cq-grupo tbody tr[data-tipo="oro"] { background: linear-gradient(#ffdf7a66, #ffdf7a66) bottom / 100% 1px no-repeat, linear-gradient(#ffdc7a1f, transparent 40%, #0004), linear-gradient(90deg, #33250af2, #5e4508e6 45%, #30230af2); }
+.cq-grupo tbody tr[data-tipo] .puesto { box-shadow: inset 5px 0 var(--m2); }
+.cq-grupo tbody tr:last-child .puesto { border-bottom-left-radius: 12px; }
+.cq-grupo tbody td { font-size: 23px; }
+.cq-grupo tbody .pts { font-size: 28px; font-weight: 700; color: #fff8d2; }
+.cq-grupo tbody th { font-weight: 600; font-size: 20.5px; letter-spacing: -.02em; text-align: left; }
+.cq-grupo tbody th div { display: flex; align-items: center; gap: 7px; }
+.cq-nombre { min-width: 0; text-shadow: 0 1px 2px #000a; }
+.cq-grupo .cq-nombre { flex: 1; overflow: hidden; white-space: nowrap; }
+.cq-leyenda { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 26px; margin-top: -24px; padding-left: 18px; font-size: 19px; color: #dfe9f8; text-shadow: 0 1px 3px #000; }
+.cq-leyenda li { display: flex; align-items: center; gap: 9px; }
+.cq-leyenda i { width: 6px; height: 20px; border-radius: 2px; background: var(--m2); }
+
+/* Copas */
+.cq-copas { display: flex; flex-direction: column; gap: 28px; }
+.cq-copa { --cinta: linear-gradient(170deg, var(--m1), var(--m2) 40%, var(--m3)); --pliegue: var(--m4); position: relative; height: 424px; border-radius: 0 24px 24px 24px; background: radial-gradient(330px 120px at 652px 27%, rgb(var(--brillo) / .22), transparent), linear-gradient(90deg, #000a18e6, #010f20b8); }
+.cq-copa::before { content: ""; position: absolute; inset: 0; border: 1.5px solid #8fa3bd; border-top: 0; border-right-color: var(--marco); border-radius: inherit; opacity: .75; mask: linear-gradient(90deg, #0005, #000 60%); }
+/* La última se funde con el césped. */
+.cq-copa:last-child { background: radial-gradient(330px 120px at 652px 27%, rgb(var(--brillo) / .22), transparent), linear-gradient(#000a18e6, #010f20cc 72%, #010f2000); }
+.cq-copa:last-child::before { border-bottom: 0; mask: linear-gradient(#000 45%, transparent 92%); }
+/* Filo luminoso de arriba; el de la primera copa nace fuera del panel. */
+.cq-copa:first-child .cq-filo { left: -190px; }
+.cq-filo { position: absolute; left: 150px; right: 14px; top: -1px; height: 3px; border-radius: 3px; background: linear-gradient(90deg, transparent, var(--m3) 14%, var(--m1) 18%, var(--neon) 30%, var(--neon) 64%, var(--m1) 72%, var(--m3) 90%, rgb(var(--brillo) / .4)); filter: drop-shadow(0 0 3px rgb(var(--brillo))) drop-shadow(0 0 8px rgb(var(--brillo) / .8)); }
+/* Destellos sobre el filo. */
+.cq-filo::before, .cq-filo::after { content: ""; position: absolute; top: -4px; width: 170px; height: 11px; background: radial-gradient(closest-side, #fff, var(--m1) 18%, rgb(var(--brillo) / .7) 45%, transparent); }
+.cq-filo::before { left: 12%; }
+.cq-filo::after { right: 18%; }
+.cq-copa > .cq-cinta { left: -7px; top: 1px; height: 50px; line-height: 49px; font-size: 33px; padding: 0 52px 0 33px; color: #0a1226; }
+.cq-copa h3 { font-size: 25px; line-height: 28px; text-shadow: 0 2px 4px #000c; }
+.cq-semis, .cq-tercero { position: absolute; }
+.cq-semis { left: 18px; width: 314px; display: flex; flex-direction: column; gap: 22px; }
+.cq-semis > h3, .cq-tercero > h3 { position: absolute; bottom: 100%; left: 0; right: 0; padding-bottom: 6px; text-align: center; }
+.cq-tercero { right: 35px; width: 326px; }
+.cq .cq-tercero > h3 { text-transform: none; padding-bottom: 8px; }
+.cq-tercero sup { font-size: .62em; line-height: 0; }
+.cq-llave { position: absolute; left: 332px; fill: none; stroke: var(--neon); stroke-width: 3.5; filter: drop-shadow(0 0 2px rgb(var(--brillo))) drop-shadow(0 0 7px rgb(var(--brillo) / .9)); }
+.cq-llave circle, .cq-llave .punta { fill: var(--m1); stroke: none; }
+
+.cq-tarjeta { height: 103px; border: 1.5px solid var(--marco); border-radius: 13px; overflow: hidden; background: linear-gradient(#0a2033f2, #03121ff2); box-shadow: 0 4px 12px #0008, inset 0 0 14px #5d93d029; }
+.cq-fila { display: flex; align-items: center; gap: 10px; height: 50px; padding: 0 8px 0 15px; }
+.cq-fila + .cq-fila { background: linear-gradient(90deg, transparent, #8fb4e080 30%, #8fb4e080 70%, transparent) top / 100% 1px no-repeat; }
+.cq-fila .cq-nombre { flex: 1; font-size: 22px; letter-spacing: -.015em; overflow: hidden; white-space: nowrap; }
+.cq-fila small { flex: none; margin: 0 -5px; font-size: 18px; }
+.cq-fila .cq-gol { flex: none; width: 42px; border-radius: 9px; text-align: center; font-size: 30px; font-weight: 700; line-height: 38px; background: linear-gradient(#03060e, #080d18); box-shadow: inset 0 0 0 1px #ffffff0d; }
+.cq-gana { flex: none; width: 9px; height: 13px; margin-right: -6px; fill: #ffdc2e; filter: drop-shadow(0 0 4px #ffb400a0); }
+.cq-fila.gana .cq-nombre { font-weight: 700; }
+.cq-fila.gana .cq-gol { color: #ffe02e; text-shadow: 0 0 10px #ffb40080; }
+.cq-fila.pierde { color: #eef3fa; }
+
+.cq-centro { position: absolute; left: 409px; top: -24px; width: 487px; display: flex; flex-direction: column; align-items: center; }
+.cq-podio { display: flex; align-items: center; justify-content: center; height: 134px; }
+.cq-trofeo { height: 134px; margin: 0 -12px; overflow: visible; filter: drop-shadow(0 0 9px rgb(var(--brillo) / .55)); }
+.cq-podio .cq-laurel { height: 112px; margin-top: 20px; filter: drop-shadow(0 0 5px rgb(var(--brillo) / .7)); }
+.cq-podio .cq-laurel.izq { rotate: -12deg; }
+.cq-podio .cq-laurel.der { rotate: 12deg; }
+.cq-rotulo { position: relative; z-index: 1; width: 368px; height: 43px; margin-bottom: -1px; }
+.cq-rotulo svg { position: absolute; inset: 0; fill: #07152c; stroke: var(--neon); stroke-width: 2; overflow: visible; filter: drop-shadow(0 -1px 4px rgb(var(--brillo) / .9)); }
+.cq-rotulo h3 { position: relative; text-align: center; line-height: 46px; letter-spacing: .02em; color: var(--m1); font-weight: 700; }
+.cq-final { position: relative; width: 487px; height: 137px; display: grid; grid-template-columns: 148px 1fr 148px; align-items: start; border: 3px solid var(--neon); border-radius: 20px; background: linear-gradient(90deg, #081c30 29%, #010a16 33%, #010a16 67%, #081c30 71%); box-shadow: 0 0 5px rgb(var(--brillo)), 0 0 24px rgb(var(--brillo) / .75), inset 0 0 14px rgb(var(--brillo) / .45); }
+/* Puntos de luz en el centro de los bordes. */
+.cq-final::before, .cq-final::after, .cq-campeon-caja::after { content: ""; position: absolute; left: 50%; width: 190px; height: 13px; translate: -50% 0; background: radial-gradient(closest-side, #fff, rgb(var(--brillo) / .8) 35%, transparent); }
+.cq-final::before { top: -8px; }
+.cq-final::after, .cq-campeon-caja::after { bottom: -8px; }
+.cq-finalista { padding-top: 7px; display: flex; flex-direction: column; align-items: center; gap: 5px; text-align: center; }
+.cq-finalista .cq-nombre { max-width: 134px; font-size: 23px; line-height: 1.02; text-wrap: balance; }
+.cq-finalista.gana .cq-nombre { font-weight: 700; }
+.cq-finalista.pierde .cq-nombre { color: #eef3fa; }
+.cq-marcador { align-self: center; text-align: center; }
+.cq-marcador > div { display: flex; align-items: center; justify-content: center; }
+.cq-marcador .cq-gol, .cq-marcador i { font-size: 80px; line-height: 80px; font-weight: 700; font-style: normal; color: transparent; background: linear-gradient(var(--m1) 24%, var(--m2) 50%, var(--m3) 78%); -webkit-background-clip: text; background-clip: text; -webkit-text-stroke: 1px var(--m2); }
+.cq-marcador i { margin: -8px 11px 0; font-size: 62px; }
+.cq-marca { width: 22px; display: flex; }
+.cq-marca .cq-gana { width: 13px; height: 19px; margin: 0; fill: var(--neon); }
+.cq-marca.visitante { justify-content: flex-end; }
+.cq-marca.visitante .cq-gana { transform: scaleX(-1); }
+.cq-marcador small { display: block; margin-top: -4px; font-size: 18px; }
+.cq-campeon { position: relative; display: flex; align-items: center; justify-content: center; width: max-content; min-width: 487px; margin: 29px -60px 0; padding: 0 21px; }
+.cq-campeon .cq-laurel { position: absolute; top: -3px; z-index: 1; height: 98px; filter: drop-shadow(0 0 5px rgb(var(--brillo) / .8)); }
+.cq-campeon .cq-laurel.izq { left: 8px; }
+.cq-campeon .cq-laurel.der { right: 8px; }
+.cq-campeon-caja { position: relative; min-width: 444px; max-width: 540px; height: 89px; display: flex; align-items: center; justify-content: center; gap: 18px; padding: 7px 46px 0; border: 3px solid var(--neon); border-radius: 34px; background: linear-gradient(#010c1b, #04172a); box-shadow: 0 0 5px rgb(var(--brillo)), 0 0 22px rgb(var(--brillo) / .7), inset 0 0 14px rgb(var(--brillo) / .4); }
+.cq .cq-campeon-caja h3 { position: absolute; top: -18px; left: 50%; translate: -50% 0; padding: 0 28px; font-size: 21px; line-height: 28px; color: #0a1226; text-shadow: none; background: linear-gradient(var(--m1), var(--m2) 60%, var(--m3)); clip-path: polygon(12px 0, calc(100% - 12px) 0, 100% 50%, calc(100% - 12px) 100%, 12px 100%, 0 50%); }
+.cq-campeon-caja strong { min-width: 0; overflow: hidden; padding: 0 6px 0 2px; font-size: 45px; line-height: 1.15; text-shadow: 0 3px 5px #000c; }
+.cq .cq-doble { white-space: normal; line-height: 1.06; text-wrap: balance; }
+
+/* En la web: plazas por decidir y equipos que irían si todo acabara ahora. */
+.cq-escudo.vacio { border: 2px dashed #8fb4e099; border-radius: 50%; width: 38px; height: 38px; margin: 0 2px; }
+.cq-escudo.grande.vacio { width: 62px; height: 62px; margin: 4px 5px; }
+.cq .provisional .cq-nombre, .cq .provisional.cq-nombre { font-style: italic; color: #cfe0f7; }
+.cq .provisional .cq-escudo img { opacity: .75; }
+.cq-copa.solo-final .cq-centro { left: 423px; }
