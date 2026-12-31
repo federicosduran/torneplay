@@ -1,0 +1,233 @@
+/* La imagen de la app: arriba la noche del estadio, abajo una hoja clara. Violeta para tocar; cian solo para lo que se juega. */
+@font-face { font-family: Marcador; src: url("/cartel/fuentes/cuadro-900-italic.woff2"); font-weight: 900; font-style: italic; }
+:root {
+  --noche: #0a0f2e; --juega: #5b21d6; --vivo: #12cde0; --nube: #f3f4fb; --blanco: #fff; --texto: #0f1538; --suave: #59607f; --raya: #e3e6f2; --malva: #ebe5fd;
+  --skin-theme: #0a0f2e;
+  font: 16px/1.4 Roboto, system-ui, sans-serif; color: var(--texto); background: var(--noche);
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+body { margin: 0; }
+html:has(dialog[open]) { overflow: hidden; }
+h1, h2, h3, p, ul { margin: 0; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; text-align: left; cursor: pointer; }
+:is(button, a, input):focus-visible { outline: 3px solid var(--vivo); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+.pagina { display: flex; flex-direction: column; min-height: 100dvh; max-width: 600px; margin: 0 auto; }
+.cielo { color: #fff; padding: 6px 16px 18px; background: radial-gradient(90% 130% at 100% 0%, rgb(91 33 214 / 75%), transparent 65%), radial-gradient(70% 110% at 0% 100%, rgb(18 205 224 / 16%), transparent 70%), var(--noche); }
+.barra { display: flex; align-items: center; justify-content: space-between; min-height: 48px; }
+.logo { height: 34px; }
+.redondo { display: grid; place-items: center; width: 48px; height: 48px; margin: 0 -10px; font-size: 20px; }
+.redondo.oscuro { color: var(--texto); }
+.hoja { flex: 1; margin-top: -4px; padding: 22px 16px 110px; border-radius: 28px 28px 0 0; background: var(--nube); animation: entra .2s ease-out; }
+@keyframes entra { from { opacity: .3; transform: translateY(10px); } }
+.titulo { font-size: 26px; font-weight: 900; line-height: 1.15; letter-spacing: -.4px; margin-bottom: 14px; }
+.sub { font-size: 17px; font-weight: 800; margin: 26px 0 10px; }
+.suave { color: var(--suave); }
+.peq { font-size: 13.5px; font-weight: 400; }
+.bloque { display: block; }
+.arribaaire { margin-top: 16px; }
+
+.tarjeta, .lista, .proximo { background: var(--blanco); border-radius: 20px; box-shadow: 0 1px 2px rgb(15 21 56 / 5%), 0 8px 22px rgb(15 21 56 / 7%); }
+.tarjeta { padding: 16px; }
+.tarjeta + .tarjeta { margin-top: 12px; }
+.lista { overflow: hidden; }
+.lista > * + * { border-top: 1px solid var(--raya); }
+.fila { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 66px; padding: 10px 14px; }
+.fila.sinlados { padding: 0; min-height: 48px; }
+.crece { flex: 1; min-width: 0; }
+.nombre { font-weight: 700; line-height: 1.2; overflow-wrap: anywhere; }
+.enlace { display: flex; align-items: center; width: 100%; min-height: 48px; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--raya); }
+.anadir { display: flex; align-items: center; justify-content: center; gap: 12px; width: 100%; min-height: 72px; margin-top: 14px; border: 2px dashed #b9a8ee; border-radius: 20px; color: var(--juega); font-weight: 800; }
+.anadir span { font-size: 28px; font-weight: 400; }
+
+.escudo { position: relative; flex: none; width: 44px; height: 44px; }
+.escudo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.escudo span { display: grid; place-items: center; width: 100%; height: 100%; border-radius: 50%; background: var(--malva); color: var(--juega); font-weight: 800; font-size: 13px; }
+
+.boton { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 50px; padding: 0 16px; border-radius: 99px; font-weight: 800; text-align: center; text-decoration: none; color: var(--juega); background: var(--malva); transition: transform .1s; }
+.boton.fuerte { color: #fff; background: linear-gradient(90deg, #6a2af0, #4a16b8); }
+.boton:active, .torneo:active { transform: scale(.98); }
+.boton:disabled { opacity: .6; }
+.botones { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.botones.conbajar { grid-template-columns: 1fr 64px; }
+.estrella { display: grid; place-items: center; flex: none; width: 48px; height: 48px; margin-right: -8px; color: #8a86b8; }
+.estrella[aria-pressed="true"] { color: #8b3df5; }
+.cielo .estrella[aria-pressed="true"] { color: #d46bff; }
+
+/* El próximo partido */
+.proximo { overflow: hidden; padding-bottom: 16px; }
+.proximo > .boton, .proximo > .botones { width: calc(100% - 32px); margin: 0 16px; }
+.franja { display: flex; flex-direction: column; gap: 2px; padding: 14px 16px; color: #fff; background: linear-gradient(100deg, var(--noche) 40%, #4a1fb8); }
+.franja b { font-size: 16px; }
+.franja span { font-size: 14px; color: #c9cdf0; }
+.relleno { padding: 14px 16px 2px; }
+.lados { display: grid; grid-template-columns: 1fr auto 1fr; gap: 6px; padding: 18px 10px 12px; text-align: center; }
+.lado .escudo { width: 72px; height: 72px; margin: 0 auto 8px; }
+.lado .escudo span { font-size: 20px; }
+.lado .nombre { font-size: 14.5px; }
+.centro { min-width: 100px; padding-top: 14px; }
+.hora { font: italic 900 42px/1 Marcador, sans-serif; letter-spacing: -.5px; margin-bottom: 8px; }
+.sitio { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0 14px 14px; font-size: 14px; color: var(--suave); }
+.sitio p { display: flex; align-items: center; gap: 6px; margin: auto; }
+.sitio a { display: flex; align-items: center; flex: none; min-height: 44px; padding: 0 14px; border-radius: 99px; background: rgb(255 255 255 / 16%); color: #fff; font-weight: 700; text-decoration: none; }
+.sitio svg { flex: none; width: 18px; }
+.vivo { display: inline-flex; align-items: center; gap: 6px; font-size: 13.5px; font-weight: 800; color: #00788a; white-space: nowrap; }
+.vivo::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--vivo); animation: late 1.4s infinite; }
+@keyframes late { 50% { opacity: .3; } }
+.carrusel { display: flex; gap: 12px; margin: 0 -16px; padding: 0 16px 6px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.carrusel > * { flex: 0 0 100%; scroll-snap-align: center; }
+.carrusel > :not(:only-child) { flex-basis: 94%; }
+.puntos { display: flex; justify-content: center; gap: 7px; margin-top: 10px; }
+.puntos i { width: 7px; height: 7px; border-radius: 9px; background: #c3bfe0; transition: width .2s; }
+.puntos .si { width: 20px; background: var(--juega); }
+
+.proximo.noche { color: #fff; background: radial-gradient(70% 90% at 100% 0%, rgb(150 50 235 / 70%), transparent 70%), var(--noche); }
+.noche .franja { background: none; padding-bottom: 0; }
+.noche :is(.suave, .sitio) { color: #c9cdf0; }
+.noche .vivo { color: var(--vivo); }
+.noche .escudo span { background: rgb(255 255 255 / 14%); color: #fff; }
+.saludo { padding: 6px 0 4px; } .saludo h1 { font-size: 27px; font-weight: 900; line-height: 1.15; } .saludo p { color: #c9cdf0; font-size: 16.5px; }
+/* La portada: el estadio detrás y la tarjeta del partido montada sobre la noche. */
+.portada .cielo { padding-bottom: 210px; background: linear-gradient(180deg, rgb(10 15 46 / 35%), rgb(10 15 46 / 70%) 60%, var(--noche)), radial-gradient(90% 90% at 100% 0%, rgb(91 33 214 / 65%), transparent 70%), url("/estadio-vacio.webp") 0 0 / cover, var(--noche); }
+.portada .hoja { margin-top: -200px; padding-top: 0; border-radius: 0; background: linear-gradient(180deg, transparent 200px, var(--nube) 200px); }
+.portada .noche { border: 2px solid rgb(255 255 255 / 85%); background: linear-gradient(180deg, rgb(10 15 46 / 92%), rgb(16 18 80 / 62%) 55%, rgb(8 14 30 / 82%)), url("/estadio-vacio.webp") 50% 100% / cover, var(--noche); }
+.franja em { position: absolute; top: 16px; right: 16px; padding: 5px 14px; border-radius: 12px; font-style: normal; font-weight: 800; font-size: 14px; background: #7a35f0; }
+.franja { position: relative; } .noche .franja { padding-right: 84px; }
+.accesos { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 8px; margin-top: 16px; }
+.accesos button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7px; min-height: 80px; border-radius: 18px; background: var(--blanco); font-size: 12.5px; letter-spacing: -.2px; font-weight: 700; box-shadow: 0 6px 18px rgb(15 21 56 / 8%); }
+.accesos svg { width: 28px; height: 28px; color: var(--juega); }
+.cabeza { display: flex; align-items: end; justify-content: space-between; }
+.cabeza button { min-height: 48px; margin-bottom: -4px; padding-left: 16px; color: var(--juega); font-weight: 700; font-size: 14.5px; }
+.ultimo { border-left: 6px solid var(--juega); }
+.mitorneo { display: flex; align-items: center; gap: 14px; width: 100%; padding: 12px 14px 12px 12px; border-radius: 20px; background: var(--blanco); box-shadow: 0 6px 18px rgb(15 21 56 / 8%); }
+.mitorneo > img { flex: none; width: 76px; height: 92px; padding: 8px; object-fit: contain; border-radius: 14px; background: radial-gradient(circle at 50% 40%, #4a1fb8, var(--noche)); }
+.chip { display: inline-block; margin-top: 6px; padding: 3px 10px; border-radius: 99px; background: #e4e6f6; font-size: 12.5px; font-weight: 700; } .chip.va { background: #c8f6fb; color: #00596a; }
+.avance { display: block; height: 8px; margin: 9px 0 5px; border-radius: 9px; background: #d9dcef; overflow: hidden; } .avance i { display: block; height: 100%; border-radius: 9px; background: linear-gradient(90deg, #6a2af0, #4a16b8); }
+.mios { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.mios button { display: flex; align-items: center; gap: 10px; min-height: 72px; padding: 10px 12px; border-radius: 18px; background: var(--blanco); box-shadow: 0 6px 18px rgb(15 21 56 / 8%); }
+.hoja > .sub:first-child { margin-top: 0; }
+
+/* Equipo y partido, sobre la noche */
+.heroe { padding: 0 0 14px; text-align: center; }
+.heroe .escudo { width: 104px; height: 104px; margin: -14px auto 12px; }
+.heroe .escudo span { font-size: 30px; background: rgb(255 255 255 / 14%); color: #fff; }
+.heroe h1 { font-size: 25px; font-weight: 900; line-height: 1.15; }
+.heroe p { color: #c9cdf0; }
+.heroe.bajo { text-align: left; }
+.marcador { text-align: center; color: #c9cdf0; font-size: 14px; }
+.marcador .lados { padding: 20px 0 10px; color: #fff; }
+.marcador .lado .escudo { width: 84px; height: 84px; }
+.marcador .hora { font-size: 52px; }
+.marcador .suave { color: #c9cdf0; }
+.marcador .vivo { color: var(--vivo); }
+.estado.fin { background: #0b8a4a !important; color: #fff !important; }
+.estado { display: inline-block; padding: 5px 12px; border-radius: 99px; font-size: 13px; font-weight: 800; background: rgb(18 205 224 / 20%); color: #d9fbff; }
+
+.pestanas { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; margin: -8px 0 18px; border-bottom: 1px solid var(--raya); }
+.pestanas button { min-height: 48px; text-align: center; font-weight: 700; color: var(--suave); border-bottom: 3px solid transparent; }
+.pestanas button[aria-pressed="true"] { color: var(--juega); border-color: var(--juega); }
+.pastillas { display: flex; gap: 8px; overflow-x: auto; margin: 0 -16px 14px; padding: 2px 16px; scrollbar-width: none; }
+.buscar + .pastillas { margin-top: 14px; }
+.pastillas button { flex: none; min-height: 44px; padding: 0 18px; border-radius: 99px; font-weight: 700; background: #e4e6f6; }
+.pastillas button[aria-pressed="true"] { color: #fff; background: linear-gradient(90deg, #6a2af0, #4a16b8); }
+
+.tanteo { flex: none; font-size: 17px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.letra { display: grid; place-items: center; flex: none; width: 28px; height: 28px; border-radius: 8px; color: #fff; font-weight: 800; font-size: 14px; }
+.letra.won { background: #0b8a4a; } .letra.lost { background: #c02644; } .letra.drawn { background: #6b7194; }
+.pareja { display: grid; grid-template-columns: 1fr 30px minmax(58px, auto) 30px 1fr; align-items: center; gap: 4px 7px; width: 100%; padding: 12px; }
+.pareja .arriba, .pareja .abajo { grid-column: 1 / -1; }
+.pareja .arriba { display: flex; justify-content: space-between; }
+.pareja .abajo, .pareja .tanteo { text-align: center; }
+.pareja .nombre { font-size: 14px; } .pareja .der { text-align: right; }
+.pareja .escudo { width: 30px; height: 30px; } .pareja .escudo span { font-size: 10px; }
+
+.pareja.mia { background: var(--malva); }
+.datos { margin: 0; } .datos > div { display: flex; gap: 14px; padding: 14px 16px; } .datos dt { flex: 0 0 88px; color: var(--suave); } .datos dd { margin: 0; font-weight: 700; }
+
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th { font-size: 12.5px; color: var(--suave); padding: 12px 4px 8px; }
+td { padding: 6px 4px; border-top: 1px solid var(--raya); text-align: center; }
+th:first-child, td:first-child { width: 34px; padding-left: 10px; }
+th:nth-child(2) { text-align: left; }
+th:nth-child(n+3), td:nth-child(n+3) { width: 44px; }
+.linea { display: flex; align-items: center; gap: 9px; width: 100%; min-height: 44px; font-weight: 600; font-size: 14.5px; line-height: 1.2; }
+.linea .escudo { width: 30px; height: 30px; } .linea .escudo span { font-size: 10px; }
+.mio td { background: #cdf3f8; } .mio .linea { font-weight: 800; }
+.leyenda { margin-top: 12px; padding: 12px 14px; border-radius: 14px; background: #e4e6f6; font-size: 13.5px; color: var(--suave); }
+
+.cuadro { display: grid; gap: 14px; padding: 16px; border-radius: 22px; background: radial-gradient(90% 60% at 100% 100%, #5b21d6, transparent 70%), var(--noche); }
+.cuadro h2 { color: #fff; font-size: 18px; }
+.cruces { position: relative; display: grid; gap: 16px; }
+.cruces.une { padding-right: 34px; }
+.une::before { content: ""; position: absolute; right: 16px; top: 25%; bottom: 25%; width: 18px; border: 2px solid #9d8cf0; border-left: 0; border-radius: 0 10px 10px 0; }
+.une::after { content: ""; position: absolute; right: 0; top: 50%; width: 16px; border-top: 2px solid #9d8cf0; }
+.cruce { overflow: hidden; border-radius: 14px; background: #fff; }
+.cruce em { display: block; padding: 7px 12px; font-size: 13px; font-style: normal; font-weight: 700; color: var(--suave); background: var(--nube); }
+.cruce > span { display: flex; align-items: center; gap: 9px; min-height: 44px; padding: 4px 12px; font-size: 15px; }
+.cruce > span + span { border-top: 1px solid var(--raya); }
+.cruce .escudo { width: 28px; height: 28px; } .cruce .escudo span { font-size: 9px; }
+.cruce .gana { font-weight: 800; background: var(--malva); }
+
+.torneo { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 104px; padding: 12px 16px; border-radius: 20px; color: #fff; background: radial-gradient(80% 140% at 0% 50%, rgb(120 80 255 / 45%), transparent 60%), var(--noche); }
+.torneo.curso, .torneo.proximos { background: radial-gradient(80% 140% at 0% 50%, rgb(214 150 30 / 60%), transparent 60%), var(--noche); }
+.torneo .escudo { width: 60px; height: 60px; }
+.torneo + .torneo { margin-top: 12px; }
+.torneo > img { width: 56px; height: 80px; object-fit: contain; }
+.torneo b { font-size: 17px; line-height: 1.2; } .torneo .bloque { font-size: 14px; color: #c9cdf0; }
+.copa { width: 44px; height: 52px; object-fit: contain; }
+
+.cifras { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 12px 0 16px; text-align: center; }
+.hoja > .cifras > div { padding: 12px 4px; border-radius: 16px; background: var(--blanco); box-shadow: 0 4px 14px rgb(15 21 56 / 6%); }
+.cifras b { display: block; font: italic 900 38px/1.05 Marcador, sans-serif; }
+.cifras span { font-size: 13.5px; color: var(--suave); }
+.honor { display: inline-block; padding: 5px 12px; border-radius: 99px; background: #ffe7a3; color: #5a4100; font-size: 14px; font-weight: 800; }
+
+.buscar { width: 100%; min-height: 54px; padding: 0 18px; border: 2px solid var(--raya); border-radius: 18px; background: var(--blanco); font: inherit; font-size: 17px; color: inherit; }
+.rejilla { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.elige { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 14px 6px 12px; border: 2px solid transparent; border-radius: 18px; background: var(--blanco); text-align: center; box-shadow: 0 4px 14px rgb(15 21 56 / 6%); }
+.elige .escudo { width: 58px; height: 58px; } .elige .nombre { font-size: 13px; }
+.elige[aria-pressed="true"] { border-color: var(--juega); background: var(--malva); }
+.listo { position: fixed; inset: auto 16px 18px; z-index: 4; width: auto; max-width: 568px; margin: 0 auto; box-shadow: 0 10px 26px rgb(74 22 184 / 45%); }
+.fichas { display: flex; gap: 8px; overflow-x: auto; margin: 0 -16px 18px; padding: 2px 16px; scrollbar-width: none; }
+.ficha { display: flex; align-items: center; gap: 8px; flex: none; min-height: 50px; padding: 4px 16px 4px 10px; border: 2px solid transparent; border-radius: 99px; background: var(--blanco); font-weight: 700; line-height: 1.15; }
+.ficha .escudo { width: 34px; height: 34px; } .ficha[aria-pressed="true"] { border-color: var(--juega); }
+
+.bienvenida { position: relative; isolation: isolate; display: flex; flex-direction: column; justify-content: space-between; min-height: 100dvh; color: #fff; text-align: center; background: linear-gradient(180deg, var(--noche) 22%, transparent 52%, transparent 74%, var(--noche)), radial-gradient(70% 34% at 50% 66%, rgb(106 42 240 / 70%), transparent), url("/estadio-vacio.webp") 50% 100% / auto 76% no-repeat, var(--noche); }
+.bienvenida > div:first-child { padding: 10vh 26px 0; }
+.bienvenida div > img { width: 250px; max-width: 80%; margin-bottom: 26px; }
+.bienvenida h1 { font-size: 28px; line-height: 1.2; font-weight: 900; text-wrap: balance; }
+.balon { flex: 0 1 auto; min-height: 0; width: min(78%, 330px); margin: 0 auto; object-fit: contain; }
+.empezar { padding: 12px 20px 20px; }
+.mirar { min-height: 48px; margin-top: 8px; padding: 0 16px; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+
+.ventana { width: 100%; max-width: 600px; max-height: 96dvh; margin: auto auto 0; padding: 14px 18px 22px; border: 0; border-radius: 28px 28px 0 0; background: var(--nube); color: var(--texto); }
+.ventana::backdrop { background: rgb(5 8 28 / 75%); }
+.ventana .titulo { margin: 0; }
+.muestra { display: grid; place-items: center; height: 46dvh; margin: 8px 0 16px; }
+.muestra img { max-width: 100%; max-height: 46dvh; border-radius: 16px; box-shadow: 0 10px 28px rgb(15 21 56 / 30%); }
+.formatos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px; }
+.formatos button { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; min-height: 92px; padding: 10px 4px; border: 2px solid transparent; border-radius: 16px; background: #e4e6f6; font-size: 14px; }
+.formatos i { height: 30px; margin-bottom: 6px; border: 2px solid currentColor; border-radius: 5px; } .formatos span { font-size: 12px; color: var(--suave); }
+.formatos button[aria-pressed="true"] { border-color: var(--juega); background: var(--malva); color: var(--juega); }
+
+.menu { position: fixed; inset: auto 0 0; z-index: 5; display: grid; grid-template-columns: repeat(4, 1fr); max-width: 600px; margin: 0 auto; padding: 6px 4px; background: var(--blanco); border-top: 1px solid var(--raya); }
+.menu button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-height: 56px; font-size: 13px; font-weight: 700; color: var(--suave); }
+.menu svg { width: 25px; height: 25px; } .menu button { border-radius: 18px; } .menu button[aria-current] { color: #fff; background: linear-gradient(90deg, #6a2af0, #4a16b8); }
+.nueva { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 52px; padding: 8px 16px; background: #d9fbff; font-weight: 600; } .nueva b { color: var(--juega); }
+.sinsenal { padding: 10px 16px; background: #ffe7a3; color: #5a4100; font-weight: 700; text-align: center; }
+.aviso { margin-bottom: 12px; padding: 12px; border-radius: 14px; background: #ffe7a3; color: #5a4100; }
+
+/* torneplay.com/appmovil: el iPhone la enseña hasta los bordes, con el reloj encima y su barra debajo. */
+.instalar { display: flex; align-items: center; gap: 12px; margin-top: 16px; padding: 12px 14px; border-radius: 16px; background: #d9fbff; color: var(--texto); font-size: 14.5px; text-align: left; text-decoration: none; }
+.instalar svg { flex: none; color: var(--juega); }
+.botones.solo { grid-template-columns: 1fr; }
+.web body::before { content: ""; position: fixed; inset: 0 0 auto; z-index: 6; height: env(safe-area-inset-top); background: var(--noche); }
+.web .cielo { padding-top: calc(6px + env(safe-area-inset-top)); }
+.web .bienvenida { height: 100dvh; min-height: 540px; padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom); }
+.web .bienvenida > div:first-child { padding-top: 5vh; }
+.empezar .instalar { margin: 0 0 14px; }
+.web .menu { padding-bottom: calc(6px + env(safe-area-inset-bottom)); }
+.web .hoja { padding-bottom: calc(110px + env(safe-area-inset-bottom)); }
+.web .listo { bottom: calc(18px + env(safe-area-inset-bottom)); }
+.web .ventana { padding-bottom: calc(22px + env(safe-area-inset-bottom)); }
