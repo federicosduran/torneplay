@@ -193,11 +193,10 @@ th:nth-child(n+3), td:nth-child(n+3) { width: 44px; }
 .ficha { display: flex; align-items: center; gap: 8px; flex: none; min-height: 50px; padding: 4px 16px 4px 10px; border: 2px solid transparent; border-radius: 99px; background: var(--blanco); font-weight: 700; line-height: 1.15; }
 .ficha .escudo { width: 34px; height: 34px; } .ficha[aria-pressed="true"] { border-color: var(--juega); }
 
-.bienvenida { position: relative; isolation: isolate; display: flex; flex-direction: column; justify-content: space-between; min-height: 100dvh; color: #fff; text-align: center; background: linear-gradient(180deg, var(--noche) 22%, transparent 52%, transparent 74%, var(--noche)), radial-gradient(70% 34% at 50% 66%, rgb(106 42 240 / 70%), transparent), url("/estadio-vacio.webp") 50% 100% / auto 76% no-repeat, var(--noche); }
+.bienvenida { position: relative; isolation: isolate; display: flex; flex-direction: column; justify-content: space-between; min-height: 100dvh; color: #fff; text-align: center; background: linear-gradient(180deg, transparent 78%, rgb(2 8 8 / 75%)), url("empezar.webp") 50% 100% / cover no-repeat, #020808; }
 .bienvenida > div:first-child { padding: 10vh 26px 0; }
 .bienvenida div > img { width: 250px; max-width: 80%; margin-bottom: 26px; }
 .bienvenida h1 { font-size: 28px; line-height: 1.2; font-weight: 900; text-wrap: balance; }
-.balon { flex: 0 1 auto; min-height: 0; width: min(78%, 330px); margin: 0 auto; object-fit: contain; }
 .empezar { padding: 12px 20px 20px; }
 .mirar { min-height: 48px; margin-top: 8px; padding: 0 16px; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
 
@@ -227,6 +226,11 @@ th:nth-child(n+3), td:nth-child(n+3) { width: 44px; }
 .web .bienvenida { height: 100dvh; min-height: 540px; padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom); }
 .web .bienvenida > div:first-child { padding-top: 5vh; }
 .empezar .instalar { margin: 0 0 14px; }
+/* Con el aviso de Safari hay menos sitio: la foto sube para que el balón no quede detrás. */
+.bienvenida:has(.instalar) { background-position: 0 0, 50% -14dvh; }
+.web .bienvenida:has(.instalar) > div:first-child { padding-top: 3vh; }
+.bienvenida:has(.instalar) div > img { width: 200px; margin-bottom: 12px; }
+.bienvenida:has(.instalar) h1 { font-size: 23px; }
 .web .menu { padding-bottom: calc(6px + env(safe-area-inset-bottom)); }
 .web .hoja { padding-bottom: calc(110px + env(safe-area-inset-bottom)); }
 .web .listo { bottom: calc(18px + env(safe-area-inset-bottom)); }
