@@ -4,7 +4,8 @@
 name: Páginas para compartir
 on:
   schedule:
-    - cron: "*/10 * * * *"
+    # Sin minutos redondos: a esas horas GitHub va cargado y se salta las programaciones frecuentes.
+    - cron: "4-59/10 * * * *"
   workflow_dispatch:
 permissions:
   contents: write
