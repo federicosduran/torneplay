@@ -1,0 +1,35 @@
+# Va en el repositorio de la web publicada, en .github/workflows/compartir.yml (lo copia scripts/publicar-compartir.mjs).
+# Cada 10 minutos pone al día las páginas para compartir por WhatsApp (t/<torneo>/) con los torneos publicados,
+# para que un torneo nuevo tenga la suya sin volver a publicar la web. Solo lee lo que ve el público.
+name: Páginas para compartir
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: compartir
+  cancel-in-progress: false
+jobs:
+  paginas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install --disable-pip-version-check pillow==12.2.0 fonttools==4.63.0 brotli==1.2.0
+      - run: python .github/compartir/paginas-compartir.py . https://torneplay.com
+      - name: Guardar y publicar si ha cambiado algo
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add -A t
+          if git diff --cached --quiet; then echo "Sin cambios"; exit 0; fi
+          git -c user.name="Torneplay" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "Páginas para compartir al día"
+          git push -q
+          # Por si el envío hecho desde aquí no pone en marcha la publicación por sí solo.
+          gh api -X POST "repos/${GITHUB_REPOSITORY}/pages/builds" > /dev/null || true
