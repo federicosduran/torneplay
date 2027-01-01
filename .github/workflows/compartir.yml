@@ -6,6 +6,10 @@ on:
   schedule:
     # Sin minutos redondos: a esas horas GitHub va cargado y se salta las programaciones frecuentes.
     - cron: "4-59/10 * * * *"
+  # Y cada vez que se publica la web. Lo que sube esta tarea no la vuelve a lanzar: GitHub no lo hace con su propia llave.
+  push:
+    branches: [main]
+    paths-ignore: ["t/**"]
   workflow_dispatch:
 permissions:
   contents: write
